@@ -107,9 +107,6 @@ namespace CheatUnlocks
                                     DeathRewards deathRewards = characterBody.GetComponent<DeathRewards>();
                                     if (deathRewards)
                                         component.unlockableDef = deathRewards.logUnlockableDef;
-
-                                    component.perBodyStatDef = RoR2.Stats.PerBodyStatDef.killsAgainst;
-                                    component.bodyIndex = characterBody.bodyIndex;
                                 }
                                 break;
                             case "LOGBOOK_CATEGORY_DRONE":
