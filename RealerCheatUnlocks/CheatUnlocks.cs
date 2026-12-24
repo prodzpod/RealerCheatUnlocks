@@ -107,17 +107,17 @@ namespace CheatUnlocks
                                     DeathRewards deathRewards = characterBody.GetComponent<DeathRewards>();
                                     if (deathRewards)
                                         component.unlockableDef = deathRewards.logUnlockableDef;
-
-                                    component.perBodyStatDef = RoR2.Stats.PerBodyStatDef.killsAgainst;
-                                    component.bodyIndex = characterBody.bodyIndex;
                                 }
                                 break;
                             case "LOGBOOK_CATEGORY_DRONE":
                                 {
-                                    CheatUnlocksLogbookButton component = MakeCheatButton();
-
                                     CharacterBody characterBody = (CharacterBody)entry.extraData;
-                                    component.pickupIndex = PickupCatalog.FindPickupIndex(DroneCatalog.FindDroneDefFromBody(characterBody.gameObject).droneIndex);
+                                    DroneDef droneDef = DroneCatalog.FindDroneDefFromBody(characterBody.gameObject);
+                                    // other mods list allies without a DroneDef here
+                                    if (!droneDef) break;
+
+                                    CheatUnlocksLogbookButton component = MakeCheatButton();
+                                    component.pickupIndex = PickupCatalog.FindPickupIndex(droneDef.droneIndex);
 
                                     component.bodyIndex = characterBody.bodyIndex;
                                 }
